@@ -59,6 +59,11 @@ jobs:
               if not path.is_file():
                   continue
               rel = path.relative_to(source).as_posix()
+              # GitHub 不允许 Actions 令牌推送新增/修改工作流文件的提交：
+              # 跳过上游 .github/workflows/ 下未列入 keep 的工作流（如 deploy-editor.yml，
+              # 它仅在上游作者自己的仓库内执行）
+              if rel.startswith('.github/workflows/') and rel not in keep:
+                  continue
               if rel in keep or rel.startswith('.git/'):
                   continue
               dest = target / rel
