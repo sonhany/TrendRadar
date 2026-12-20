@@ -5,9 +5,11 @@ name: Check In
 
 on:
   workflow_dispatch:
-  schedule:
-    # 每 5 天 UTC 01:23 运行一次（北京时间 09:23）
-    - cron: "23 1 */5 * *"
+  # schedule 已停用：Check In 由 Cloudflare Worker trendradar-timer 的 CHECKIN_CRON 统一触发（同一时刻），避免双跑。
+  # 恢复 GitHub 原生定时：去掉下面三行开头的 "# "
+  # schedule:
+  #   # 每 5 天 UTC 01:23 运行一次（北京时间 09:23）
+  #   - cron: "23 1 */5 * *"
 
 jobs:
   del_runs:
