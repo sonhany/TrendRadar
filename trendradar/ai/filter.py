@@ -44,6 +44,17 @@ class AIFilter:
         debug: bool = False,
     ):
         self.client = AIClient(ai_config)
+        # 分类/标签提取是"看一眼即判"的机械任务，关闭思维链：
+        # 推理型模型(如 glm-5.3-flash)在多标签大批次下推理耗时易超上游网关 100s 限制(524)，
+        # 关闭后速度快一个数量级且准确率不受影响；AI 分析模块不受影响，仍保留推理。
+        # 走 extra_body 直通请求体：litellm 1.82.6 的 async 路径不认 allowed_openai_params 注入的 thinking
+        self.client.extra_params = {
+            **self.client.extra_params,
+            "extra_body": {
+                **(self.client.extra_params.get("extra_body") or {}),
+                "thinking": {"type": "disabled"},
+            },
+        }
         self.filter_config = filter_config
         self.batch_size = filter_config.get("BATCH_SIZE", 200)
         self.get_time_func = get_time_func
