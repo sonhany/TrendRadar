@@ -86,7 +86,7 @@ jobs:
           grep -q 'DINGTALK_WEBHOOK_URL' .github/workflows/crawler.yml
           grep -q 'AI_API_KEY' .github/workflows/crawler.yml
           test -s readme.md
-          python -m compileall -q trendradar mcp_server
+          PYTHONPYCACHEPREFIX=/tmp/pycache python -m compileall -q trendradar mcp_server
 
       - name: Commit upstream update
         run: |
